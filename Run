@@ -1,0 +1,274 @@
+import React from "react";
+import { Mail, Phone, Github, Linkedin, MapPin, ExternalLink, Download } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+const Pill = ({ children }: { children: React.ReactNode }) => (
+  <span className="inline-flex items-center rounded-full border px-3 py-1 text-sm leading-5 me-2 mb-2">
+    {children}
+  </span>
+);
+
+const SectionTitle = ({ children }: { children: React.ReactNode }) => (
+  <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-3 flex items-center gap-2">
+    {children}
+  </h2>
+);
+
+const LinkIcon = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    className="inline-flex items-center gap-2 hover:underline"
+  >
+    {children}
+  </a>
+);
+
+export default function Portfolio() {
+  const name = "A. Nafiunnisa";
+  const role = "B.Sc. Computer Science (3rd Year)";
+  const college = "M.M.E.S. Women's Arts & Science College, Melvisharam";
+  const email = "nafiya301a@gmail.com";
+  const phone = "9384203832";
+
+  const programming = ["C", "C++", "Java", "Python"];
+  const web = ["HTML", "CSS", "JavaScript"];
+  const tools = ["GitHub", "SQL", "MS Excel"];
+  const soft = ["Problem Solving", "Debugging", "Teamwork"];
+
+  const projects = [
+    {
+      title: "Time-Series Financial Market (ML)",
+      period: "Python",
+      points: [
+        "Implemented data preprocessing and feature engineering for time‑series datasets.",
+        "Built and evaluated baseline forecasting models; experimented with ML approaches.",
+        "Generated visual insights to compare predictions vs actual trends.",
+      ],
+      links: [],
+    },
+    {
+      title: "Personal Portfolio (Documentation)",
+      period: "Technical Writing",
+      points: [
+        "Created a structured project document covering objectives, scope and outcomes.",
+        "Practiced clear, concise tech writing with diagrams and screenshots.",
+      ],
+      links: [],
+    },
+  ];
+
+  const workshops = [
+    "Power BI",
+    "Build Your Own AI Mobile App",
+    "Cybersecurity Basics",
+  ];
+
+  const certifications = [
+    "Introduction to Data Science",
+    "Python for Data Science",
+    "Exploratory Data Analysis",
+    "Data Visualization using Python",
+    "Basics of Python",
+    "Object-Oriented Programming using Python",
+  ];
+
+  const achievements = [
+    "Participated in inter‑college Python coding/debugging competition",
+  ];
+
+  return (
+    <main className="min-h-screen bg-gradient-to-b from-white to-slate-50 text-slate-900">
+      <header className="sticky top-0 z-10 backdrop-blur bg-white/70 border-b">
+        <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold shadow">
+              {name.split(" ").map(w=>w[0]).join("")}
+            </div>
+            <div>
+              <div className="text-base md:text-lg font-semibold leading-tight">{name}</div>
+              <div className="text-sm text-slate-600 leading-tight">Aspiring Software/IT Engineer</div>
+            </div>
+          </div>
+          <div className="hidden md:flex items-center gap-4 text-sm">
+            <a href={`mailto:${email}`} className="inline-flex items-center gap-2 hover:underline"><Mail size={16}/> {email}</a>
+            <a href={`tel:${phone}`} className="inline-flex items-center gap-2 hover:underline"><Phone size={16}/> {phone}</a>
+          </div>
+        </div>
+      </header>
+
+      <section className="max-w-5xl mx-auto px-4 pt-8 pb-2">
+        <div className="grid md:grid-cols-3 gap-4 items-stretch">
+          <Card className="md:col-span-2 shadow-sm">
+            <CardContent className="p-6">
+              <h1 className="text-2xl md:text-3xl font-bold leading-tight mb-2">
+                Entry‑Level IT / Software Developer
+              </h1>
+              <p className="text-slate-700 mb-4">
+                {role} at {college}. I enjoy turning ideas into reliable, user‑friendly software.
+                I’m comfortable with core CS concepts, modern web fundamentals, and Python‑based data work. 
+                Seeking an internship or junior role where I can learn fast, contribute to real projects, and grow with a supportive team.
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button asChild>
+                  <a href={`mailto:${email}`}><Mail className="me-2 h-4 w-4"/> Contact Me</a>
+                </Button>
+                <Button asChild variant="outline">
+                  <a href={`tel:${phone}`}><Phone className="me-2 h-4 w-4"/> Call</a>
+                </Button>
+                <Button asChild variant="outline">
+                  <a href="/A_Nafiunnisa_Resume.pdf" download><Download className="me-2 h-4 w-4"/> Download Resume (PDF)</a>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-sm">
+            <CardContent className="p-6 h-full flex flex-col justify-between">
+              <div className="space-y-2 text-sm">
+                <div className="flex items-center gap-2"><MapPin size={16}/> <span>India</span></div>
+                <div className="flex items-center gap-2"><Mail size={16}/> <a className="hover:underline" href={`mailto:${email}`}>{email}</a></div>
+                <div className="flex items-center gap-2"><Phone size={16}/> <a className="hover:underline" href={`tel:${phone}`}>{phone}</a></div>
+                <div className="flex items-center gap-2"><Github size={16}/> <span>github.com/your‑github</span></div>
+                <div className="flex items-center gap-2"><Linkedin size={16}/> <span>linkedin.com/in/your‑linkedin</span></div>
+              </div>
+              <p className="text-xs text-slate-500 mt-4">Tip: replace GitHub/LinkedIn with your actual profile links.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-4 py-4">
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <SectionTitle>Skills</SectionTitle>
+            <div className="grid md:grid-cols-4 gap-6">
+              <div>
+                <h3 className="font-medium mb-2">Programming</h3>
+                {programming.map((s) => (
+                  <Pill key={s}>{s}</Pill>
+                ))}
+              </div>
+              <div>
+                <h3 className="font-medium mb-2">Web</h3>
+                {web.map((s) => (
+                  <Pill key={s}>{s}</Pill>
+                ))}
+              </div>
+              <div>
+                <h3 className="font-medium mb-2">Tools & Platforms</h3>
+                {tools.map((s) => (
+                  <Pill key={s}>{s}</Pill>
+                ))}
+              </div>
+              <div>
+                <h3 className="font-medium mb-2">Soft Skills</h3>
+                {soft.map((s) => (
+                  <Pill key={s}>{s}</Pill>
+                ))}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-4 py-4">
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <SectionTitle>Academic Projects / Mini Projects</SectionTitle>
+            <div className="grid md:grid-cols-2 gap-6">
+              {projects.map((p) => (
+                <div key={p.title} className="rounded-2xl border p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="font-semibold leading-tight">{p.title}</h3>
+                      <p className="text-xs text-slate-500">{p.period}</p>
+                    </div>
+                    <ExternalLink size={18} className="opacity-0 group-hover:opacity-100"/>
+                  </div>
+                  <ul className="list-disc ms-5 mt-2 space-y-1 text-sm text-slate-700">
+                    {p.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-4 py-4">
+        <div className="grid md:grid-cols-2 gap-4">
+          <Card className="shadow-sm">
+            <CardContent className="p-6">
+              <SectionTitle>Workshops</SectionTitle>
+              <ul className="space-y-2 text-sm">
+                {workshops.map((w) => (
+                  <li key={w} className="flex items-center gap-2"><Badge variant="outline">Workshop</Badge> {w}</li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+          <Card className="shadow-sm">
+            <CardContent className="p-6">
+              <SectionTitle>Certifications</SectionTitle>
+              <ul className="space-y-2 text-sm">
+                {certifications.map((c) => (
+                  <li key={c} className="flex items-center gap-2"><Badge variant="outline">Certificate</Badge> {c}</li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-4 py-4">
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <SectionTitle>Achievements / Extra‑Curricular</SectionTitle>
+            <ul className="list-disc ms-5 space-y-1 text-sm text-slate-700">
+              {achievements.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section id="resume" className="max-w-5xl mx-auto px-4 py-4">
+        <Card className="shadow-sm">
+          <CardContent className="p-6">
+            <SectionTitle>Education</SectionTitle>
+            <div className="flex items-start justify-between">
+              <div>
+                <div className="font-medium">B.Sc. Computer Science</div>
+                <div className="text-sm text-slate-600">{college}</div>
+                <div className="text-xs text-slate-500">Third Year</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+
+      <footer className="max-w-5xl mx-auto px-4 pb-10 pt-2 text-sm text-slate-600">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            © {new Date().getFullYear()} {name}. All rights reserved.
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <LinkIcon href={`mailto:${email}`}><Mail size={16}/> {email}</LinkIcon>
+            <LinkIcon href={`tel:${phone}`}><Phone size={16}/> {phone}</LinkIcon>
+            <span className="inline-flex items-center gap-2"><Github size={16}/> Add GitHub</span>
+            <span className="inline-flex items-center gap-2"><Linkedin size={16}/> Add LinkedIn</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
+
+
